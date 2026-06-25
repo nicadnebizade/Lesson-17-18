@@ -1,0 +1,80 @@
+using System;
+
+namespace DocumentManagerSystem
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.Write("1.Basic  2.Pro  3.Expert  Secim edin: ");
+            
+            if (!int.TryParse(Console.ReadLine(), out int tip))
+            {
+                Console.WriteLine("Xetaaaa: Duzgun reqem daxil edin...........");
+                return;
+            }
+
+            DocumentProgram proqram = tip match
+            {
+                1 => new DocumentProgram(),
+                2 => new ProDocumentProgram(),
+                3 => new ExpertDocument(),
+                _ => null
+            };
+
+            if (proqram == null)
+            {
+                Console.WriteLine("Xetaaaaa: Bele bir nov yocdur");
+                return;
+            }
+
+            IcraEt(proqram);
+        }
+
+        static void IcraEt(DocumentProgram doc)
+        {
+            doc.OpenDocument();
+            doc.EditDocument();
+            doc.SaveDocument();
+        }
+    }
+
+    public class DocumentProgram
+    {
+        public void OpenDocument()
+        {
+            Console.WriteLine("Sened acildi");
+        }
+
+        public virtual void EditDocument()
+        {
+            Console.WriteLine("Duzelis etmek ucun Pro veya Expert versiya daxil edin");
+        }
+
+        public virtual void SaveDocument()
+        {
+            Console.WriteLine("Yadda saxlamaq funksiyasi yalniz ust versiyalarda aktivdir");
+        }
+    }
+
+    public class ProDocumentProgram : DocumentProgram
+    {
+        public sealed override void EditDocument()
+        {
+            Console.WriteLine("Sened uzerinde deyisiklik oldu");
+        }
+
+        public override void SaveDocument()
+        {
+            Console.WriteLine("Fayl doc formatinda yadda saxlanildi  .pdf ucun Expert paket lazimdir");
+        }
+    }
+
+    public class ExpertDocument : ProDocumentProgram
+    {
+        public override void SaveDocument()
+        {
+            Console.WriteLine("Fayl yuksek keyfiyyetli pdf formatina cevrildi");
+        }
+    }
+}
